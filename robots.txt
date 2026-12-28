@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tawytravel.github.io/Tawy-Travel/sitemap.xml
