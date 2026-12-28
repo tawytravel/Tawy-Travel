@@ -231,10 +231,12 @@ footer h3{color:#fdba74}
 footer ul{margin-top:.75rem;list-style:none;display:grid;gap:.35rem}
 footer ul button,footer ul a{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .5rem;border-radius:.5rem;color:rgba(255,255,255,.85);font-weight:500}
 footer ul button:hover,footer ul a:hover{background:rgba(255,255,255,.1);color:#fff}
-.copyright{border-top:1px solid rgba(255,255,255,.1);padding-block:1.25rem;text-align:center;font-size:.875rem;color:rgba(255,255,255,.65)}
+.copyright{border-top:1px solid rgba(255,255,255,.1);padding:1.25rem 1rem 5rem;text-align:center;font-size:.875rem;color:rgba(255,255,255,.65)}
 .wa-float{position:fixed;bottom:1.25rem;inset-inline-end:1.25rem;z-index:40;display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:999px;background:#25d366;color:#fff;box-shadow:0 24px 40px rgba(5,46,22,.35);transition:transform .18s}
 .wa-float:hover{transform:translateY(-2px)}
 .wa-float .icon{width:2rem;height:2rem}
+@media(min-width:640px){.copyright{padding-bottom:1.25rem}}
+@media(max-width:639px){.wa-float{width:48px;height:48px;bottom:.75rem;inset-inline-end:.75rem}.wa-float .icon{width:1.75rem;height:1.75rem}}
 .rtl-flip [dir="rtl"] &{transform:scaleX(-1)}
 [dir="rtl"] .flip-rtl{transform:scaleX(-1)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.btn:hover,.wa-float:hover{transform:none}}
@@ -437,7 +439,7 @@ footer ul button:hover,footer ul a:hover{background:rgba(255,255,255,.1);color:#
       <ul id="footerContact"></ul>
     </div>
   </div>
-  <div class="copyright">© <span id="year"></span> Tawy Travel — <span data-t="rights"></span></div>
+  <div class="copyright">© <span id="year"></span> Tawy Travel&nbsp;—&nbsp;<span data-t="rights"></span></div>
 </footer>
 
 <a class="wa-float" href="https://wa.me/message/XNLYAQXBR2TLL1" target="_blank" rel="noreferrer" id="waFloat"><span data-icon="chat"></span></a>
@@ -722,7 +724,7 @@ function renderFormOptions() {
   const dep = $("f-departure").value || "dubai";
   $("f-service").innerHTML = Object.keys(t.serviceOptions).map((k) => '<option value="' + k + '">' + t.serviceOptions[k] + "</option>").join("");
   $("f-service").value = svc;
-  $("f-destination").innerHTML = DESTINATIONS.map((d) => '<option value="' + d.key + '">' + d[lang].name + " — " + d[lang].country + "</option>").join("") +
+  $("f-destination").innerHTML = DESTINATIONS.map((d) => '<option value="' + d.key + '">' + (d.key === "maldives" ? d[lang].name : d[lang].name + " — " + d[lang].country) + "</option>").join("") +
     '<option value="other">' + t.otherDestination + "</option>";
   $("f-destination").value = dest;
   $("f-departure").innerHTML = Object.keys(t.departureOptions).map((k) => '<option value="' + k + '">' + t.departureOptions[k] + "</option>").join("");
@@ -771,6 +773,7 @@ const cards = DESTINATIONS.map((d, i) => {
   btn.className = "dest-card";
   btn.innerHTML = '<img alt="" draggable="false"><span class="lbl"><span class="ctry"></span><span class="nm"></span></span>';
   btn.querySelector("img").src = IMAGES[d.key];
+  if (d.key === "bali") btn.querySelector("img").style.objectPosition = "90% 50%";
   btn.addEventListener("click", () => {
     if (i === frontIndex()) pickDestination(d.key);
     else rotateToAngle(-i * 45);
@@ -943,6 +946,8 @@ function applyLang() {
     const val = el.dataset.t.split(".").reduce((o, k) => (o ? o[k] : ""), t);
     if (typeof val === "string") el.textContent = val;
   });
+  const okEl = $("formSuccess");
+  if (okEl && !okEl.hidden) okEl.textContent = t.successText;
   $("scrollDownBtn").setAttribute("aria-label", t.scrollDown);
   $("waFloat").setAttribute("aria-label", t.waFloat);
   $("menuBtn").setAttribute("aria-label", t.menu);
