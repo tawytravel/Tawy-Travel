@@ -1,8 +1,8 @@
-# Tawy Travel | تاوى للسفر ✈️
+# Tawy Travel | تاوى ✈️
 
 **من دبي والإمارات إلى العالم — تاوى... عالم واحد ورحلات بلا حدود**
 
-**From Dubai & the UAE to the world.**
+**One World, Endless Journeys — From Dubai & the UAE to the world.**
 
 ## من نحن | About us
 
@@ -23,6 +23,9 @@ Tawy Travel is a Dubai-based travel agency helping you plan your journey, from f
 ## تواصل معنا | Contact us
 
 - 📍 Dubai, United Arab Emirates | دبي، الإمارات العربية المتحدة
+
+- 🌐 Website: [tawytravel.github.io/Tawy-Travel](https://tawytravel.github.io/Tawy-Travel/)
+
 - 💬 WhatsApp: [+971 50 561 1742](https://wa.me/message/XNLYAQXBR2TLL1)
 - 📧 Email: [tawytravel@gmail.com](mailto:tawytravel@gmail.com)
 - 📸 Instagram: [@tawytravel](https://www.instagram.com/tawytravel?cnvx=d295OGxxcndwanYy)
