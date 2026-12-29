@@ -658,7 +658,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 function scrollToId(id) { const el = $(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
 document.querySelectorAll("[data-scroll]").forEach((el) => el.addEventListener("click", () => scrollToId(el.dataset.scroll)));
 $("brandBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-$("year").textContent = new Date().getFullYear();
+$("year").textContent = 2027;
 
 const NAV_IDS = ["flights", "hotels", "packages", "destinations", "offers", "contact"];
 function renderNav() {
