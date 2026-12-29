@@ -962,7 +962,7 @@ function applyLang() {
   const t = COPY[lang], ar = lang === "ar";
   document.documentElement.lang = lang;
   document.documentElement.dir = ar ? "rtl" : "ltr";
-  document.title = ar ? "Tawy Travel | تاوى" : "Tawy Travel | One World, Endless Journeys";
+  document.title = ar ? "Tawy Travel | تاوى – عالم واحد ورحلات بلا حدود" : "Tawy Travel | تاوى – One World, Endless Journeys";
   try { localStorage.setItem("tawy-lang", lang); } catch (e) {}
   document.querySelectorAll("[data-t]").forEach((el) => {
     const val = el.dataset.t.split(".").reduce((o, k) => (o ? o[k] : ""), t);
