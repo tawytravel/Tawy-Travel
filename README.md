@@ -15,10 +15,6 @@ Tawy Travel is a Dubai-based travel agency helping you plan your journey, from f
 - ✈️ رحلات طيران | Flights
 - 🏨 فنادق | Hotels
 - 🧳 باقات سفر | Travel packages
-- 🛂 تأشيرات | Visas
-- 🛡️ تأمين سفر | Travel insurance
-- 🗺️ رحلات سياحية | Tours
-- 🚗 تأجير سيارات | Car rental
 
 ## تواصل معنا | Contact us
 
